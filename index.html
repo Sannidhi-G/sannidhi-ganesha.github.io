@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sannidhi G | Java Backend Developer</title>
+<meta name="description" content="Sannidhi G, Software Developer in Bengaluru. Java, Spring Boot, Kafka, microservices and REST APIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#14123a;--bg2:#1d1a52;--card:#25226a;--ink:#f4f2ff;--mute:#b7b3e6;--violet:#8b6cff;--pink:#ff5aa5;--cyan:#27d9f0;--sun:#ffd23f;--line:rgba(255,255,255,.14);--glow:rgba(139,108,255,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff8ee;--bg2:#ffeccf;--card:#fff;--ink:#241b4d;--mute:#5d5589;--violet:#6a43ff;--pink:#e5287f;--cyan:#0a9ab3;--sun:#f5a300;--line:rgba(36,27,77,.16);--glow:rgba(106,67,255,.2)}}
+:root[data-theme="light"]{--bg:#fff8ee;--bg2:#ffeccf;--card:#fff;--ink:#241b4d;--mute:#5d5589;--violet:#6a43ff;--pink:#e5287f;--cyan:#0a9ab3;--sun:#f5a300;--line:rgba(36,27,77,.16);--glow:rgba(106,67,255,.2)}
+:root[data-theme="dark"]{--bg:#14123a;--bg2:#1d1a52;--card:#25226a;--ink:#f4f2ff;--mute:#b7b3e6;--violet:#8b6cff;--pink:#ff5aa5;--cyan:#27d9f0;--sun:#ffd23f;--line:rgba(255,255,255,.14);--glow:rgba(139,108,255,.35)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h2{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:800;margin-bottom:28px}
+h2 span{background:linear-gradient(90deg,var(--pink),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:58px}
+.logo{font:800 1.2rem "Bricolage Grotesque",sans-serif;text-decoration:none;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:6px 12px;border-radius:99px;text-decoration:none;font-weight:500;font-size:.92rem;color:var(--mute);white-space:nowrap}
+nav a:hover,nav a.on{background:var(--violet);color:#fff}
+#theme{border:1px solid var(--line);background:var(--card);color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer;flex:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hero{padding-top:48px;background:radial-gradient(60% 50% at 85% 10%,var(--glow),transparent),radial-gradient(50% 40% at 5% 90%,rgba(255,90,165,.22),transparent)}
+.hero .wrap{display:grid;gap:36px;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+.hi{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:.9rem}
+.hi b{color:var(--sun)}
+h1{font-size:clamp(2.6rem,10vw,4.8rem);font-weight:800;margin:16px 0 10px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet) 50%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font:700 clamp(1.15rem,3.5vw,1.6rem) "Bricolage Grotesque",sans-serif;color:var(--cyan);min-height:1.5em}
+.role::after{content:"|";margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--mute);max-width:52ch;margin:14px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.p{background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;box-shadow:0 8px 24px var(--glow)}
+.s{border-color:var(--cyan);color:var(--cyan)}
+.pipe{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 20px 50px var(--glow)}
+.pipe p{margin:0 0 10px;font-size:.88rem;color:var(--mute)}
+.pipe svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node rect{transition:fill .2s}
+.node:hover rect,.node.on rect{fill:var(--c)}
+.node text{fill:var(--ink);font:700 13px "DM Sans",sans-serif;pointer-events:none}
+.node:hover text,.node.on text{fill:#fff}
+.dot{fill:var(--sun)}
+#info{margin-top:10px;min-height:3.2em;font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:-10px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{border-radius:20px;padding:20px 16px;color:#fff;text-align:center}
+.stat b{display:block;font:800 2.4rem "Bricolage Grotesque",sans-serif}
+.stat small{font-size:.9rem;opacity:.95}
+.stat:nth-child(1){background:linear-gradient(135deg,#6a43ff,#8b6cff)}
+.stat:nth-child(2){background:linear-gradient(135deg,#e5287f,#ff5aa5)}
+.stat:nth-child(3){background:linear-gradient(135deg,#0a9ab3,#27d9f0);color:#06242b}
+.stat:nth-child(4){background:linear-gradient(135deg,#f5a300,#ffd23f);color:#3a2800}
+.about{display:grid;gap:24px}
+@media(min-width:760px){.about{grid-template-columns:1.4fr 1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:99px;font:500 .92rem "DM Sans",sans-serif;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:8px 16px;border-radius:12px;font-weight:700;font-size:.92rem;color:#fff;animation:pop .3s both}
+.chip.hide{display:none}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.c-java{background:#e5287f}.c-api{background:#6a43ff}.c-data{background:#0a8aa3}.c-ops{background:#b87400}.c-web{background:#2a8a4f}
+.jobs{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.job-btn{flex:1 1 200px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:14px 16px;border-radius:16px;cursor:pointer;font:500 1rem "DM Sans",sans-serif}
+.job-btn b{display:block;font:700 1.1rem "Bricolage Grotesque",sans-serif}
+.job-btn small{color:var(--mute)}
+.job-btn[aria-selected="true"]{border-color:var(--pink);box-shadow:0 8px 24px rgba(255,90,165,.25)}
+.job{display:none}.job.on{display:block}
+.job ul{margin:0;padding-left:20px;display:grid;gap:10px}
+.job li::marker{color:var(--pink)}
+.grid{display:grid;gap:18px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr;align-items:start}}
+.proj{border-radius:24px;padding:24px;color:#fff;cursor:pointer;transition:transform .2s}
+.proj:hover{transform:translateY(-4px)}
+.proj:nth-child(1){background:linear-gradient(140deg,#5b34f0,#e5287f)}
+.proj:nth-child(2){background:linear-gradient(140deg,#0a7f96,#2a8a4f)}
+.proj h3{font-size:1.5rem;margin-bottom:6px}
+.proj .t{font-size:.88rem;opacity:.92;margin-bottom:12px}
+.proj ul{margin:12px 0 0;padding-left:20px;display:none;gap:8px}
+.proj.open ul{display:grid}
+.more{font-weight:700;font-size:.92rem;margin-top:12px}
+.contact{text-align:center;background:linear-gradient(135deg,#6a43ff,#e5287f);color:#fff;border-radius:28px;padding:44px 20px}
+.contact h2{margin-bottom:10px}
+.contact h2 span{background:none;color:#fff}
+.contact p{margin:0 auto 22px;max-width:46ch}
+.contact .btn{background:#fff;color:#2a1a7a;margin:4px}
+footer{text-align:center;color:var(--mute);padding:28px 20px 40px;font-size:.9rem}
+.rv{opacity:0;transform:translateY(18px);transition:.6s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#top">SG</a>
+<nav id="nav"><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<button id="theme" aria-label="Switch light or dark theme">☀</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<span class="hi"><b>●</b> Software Developer in Bengaluru</span>
+<h1>Hi, I'm <em>Sannidhi G</em></h1>
+<div class="role" id="role"></div>
+<p class="lead">I build fast, secure backend services in Java and Spring Boot, and connect them to clean frontends. About 2 years of experience with microservices, Kafka and enterprise systems.</p>
+<div class="btns"><a class="btn p" href="#projects">See my projects</a><a class="btn s" href="#contact">Get in touch</a></div>
+</div>
+<div class="pipe">
+<p>Tap a stage to see how I work with it</p>
+<svg viewBox="0 0 360 150" role="img" aria-label="Request flow from UI through API and Kafka to database">
+<path d="M30 75H330" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+<circle class="dot" r="6"><animateMotion dur="3.2s" repeatCount="indefinite" path="M30 75H330"/></circle>
+<circle class="dot" r="6" style="fill:var(--cyan)"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M30 75H330"/></circle>
+<g class="node on" data-t="Angular and React dashboards that talk to the APIs. I built operational screens for routing rules and channel settings." style="--c:#2a8a4f" tabindex="0" role="button"><rect x="2" y="55" width="62" height="40" rx="12" fill="var(--bg2)" stroke="#2a8a4f" stroke-width="2"/><text x="33" y="79" text-anchor="middle">UI</text></g>
+<g class="node" data-t="REST APIs with Spring Boot, secured with Spring Security, JWT and OAuth2." style="--c:#6a43ff" tabindex="0" role="button"><rect x="96" y="55" width="62" height="40" rx="12" fill="var(--bg2)" stroke="#8b6cff" stroke-width="2"/><text x="127" y="79" text-anchor="middle">API</text></g>
+<g class="node" data-t="Apache Kafka for async messaging between microservices, which cut service latency by 25%." style="--c:#e5287f" tabindex="0" role="button"><rect x="192" y="55" width="62" height="40" rx="12" fill="var(--bg2)" stroke="#ff5aa5" stroke-width="2"/><text x="223" y="79" text-anchor="middle">Kafka</text></g>
+<g class="node" data-t="MySQL with JPA and Hibernate. I tune queries, indexes, pagination and transactions for throughput." style="--c:#0a8aa3" tabindex="0" role="button"><rect x="288" y="55" width="62" height="40" rx="12" fill="var(--bg2)" stroke="#27d9f0" stroke-width="2"/><text x="319" y="79" text-anchor="middle">DB</text></g>
+</svg>
+<div id="info">Angular and React dashboards that talk to the APIs. I built operational screens for routing rules and channel settings.</div>
+</div>
+</div></section>
+
+<div class="wrap"><div class="stats rv">
+<div class="stat"><b data-n="2" data-s="+">0</b><small>years of experience</small></div>
+<div class="stat"><b data-n="30" data-s="%">0</b><small>app performance gain</small></div>
+<div class="stat"><b data-n="25" data-s="%">0</b><small>lower service latency</small></div>
+<div class="stat"><b data-n="25" data-s="%">0</b><small>faster API responses</small></div>
+</div></div>
+
+<section id="about"><div class="wrap">
+<h2 class="rv">About <span>me</span></h2>
+<div class="about rv">
+<div class="box"><p style="margin-top:0">I'm a software developer who enjoys backend work: designing REST APIs, keeping services reliable, and making databases fast. I've worked on distributed systems that route and translate messages, and on microservices that sit between users and APIs.</p><p style="margin-bottom:0">I also build the frontend side with Angular and React, so I can take a feature from database to screen.</p></div>
+<ul class="box facts">
+<li>📍 Bengaluru, India</li>
+<li>🎓 B.E. Information Science, VTU (2023)</li>
+<li>💼 Software Developer at Shahi</li>
+<li>🗣 English, Kannada, Hindi</li>
+</ul>
+</div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2 class="rv">My <span>skills</span></h2>
+<div class="tabs rv" id="tabs">
+<button class="tab" data-f="all" aria-pressed="true">All</button>
+<button class="tab" data-f="java" aria-pressed="false">Java</button>
+<button class="tab" data-f="api" aria-pressed="false">APIs and security</button>
+<button class="tab" data-f="data" aria-pressed="false">Data</button>
+<button class="tab" data-f="ops" aria-pressed="false">Messaging and DevOps</button>
+<button class="tab" data-f="web" aria-pressed="false">Frontend</button>
+</div>
+<div class="chips rv" id="chips"></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+<h2 class="rv">Where I've <span>worked</span></h2>
+<div class="jobs rv" role="tablist">
+<button class="job-btn" role="tab" aria-selected="true" data-j="0"><b>Shahi</b><small>Software Developer · Sep 2025 to now</small></button>
+<button class="job-btn" role="tab" aria-selected="false" data-j="1"><b>Fidelity Investments</b><small>Developer Apprentice · Mar 2024 to Mar 2025</small></button>
+</div>
+<div class="box job on rv" data-j="0"><ul>
+<li>Built and maintained microservices that sit between end users and API services, improving application performance by 30%.</li>
+<li>Added Apache Kafka for asynchronous communication between services, cutting latency by 25% and improving reliability.</li>
+<li>Secured distributed services with Spring Security, JWT and OAuth2.</li>
+<li>Designed REST APIs and connected them to frontend apps, reducing API response times by 25%.</li>
+<li>Developed a Node.js CRUD framework that supplies data to downstream microservices.</li>
+</ul></div>
+<div class="box job" data-j="1"><ul>
+<li>Built REST APIs with Java, Spring Boot and Spring Data JPA for ISO 20022 (MT-MX) message translation and routing.</li>
+<li>Developed Angular dashboards used to configure routing rules, MQ connections and channel settings.</li>
+<li>Sped up APIs by tuning SQL queries, indexes, pagination and transaction handling.</li>
+<li>Implemented maker-checker (four-eye) authorization and audit logging for controlled changes and traceability.</li>
+<li>Worked across APIs, databases, message processing and frontends in a distributed enterprise system.</li>
+</ul></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2 class="rv">Things I've <span>built</span></h2>
+<div class="grid rv">
+<article class="proj" tabindex="0" role="button" aria-expanded="false">
+<h3>MyWallet</h3><div class="t">Smart expense tracker · Spring Boot, React.js, SQL, JWT, JPA, OpenAI API</div>
+<p style="margin:0">A full-stack app that tracks spending and sorts expenses with AI.</p>
+<ul><li>Full-stack expense app built with Spring Boot and React.js.</li><li>JWT authentication and access control for users and admins.</li><li>Dashboards for monthly spending trends and category breakdowns.</li><li>OpenAI API categorizes expenses automatically, so there is less manual work.</li></ul>
+<div class="more"><span>Show details</span></div>
+</article>
+<article class="proj" tabindex="0" role="button" aria-expanded="false">
+<h3>Email Marketing Platform</h3><div class="t">Node.js, Express.js, MailChimp API, EJS</div>
+<p style="margin:0">A custom platform for personalized promotional email campaigns.</p>
+<ul><li>Personalized campaigns based on customer data and preferences.</li><li>MailChimp APIs for bulk delivery, scheduling and engagement tracking.</li></ul>
+<div class="more"><span>Show details</span></div>
+</article>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<div class="contact rv">
+<h2><span>Let's work together</span></h2>
+<p>Looking for a Java backend developer? I'd love to hear about your project.</p>
+<a class="btn" href="mailto:sannidhi2001smg@gmail.com">Email me</a>
+<a class="btn" href="tel:+918088338427">Call +91 80883 38427</a>
+</div>
+</div></section>
+</main>
+<footer>© Sannidhi G</footer>
+
+<script>
+(function(){
+var root=document.documentElement,tb=document.getElementById('theme');
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function isLight(){var t=root.getAttribute('data-theme');return t?t==='light':matchMedia('(prefers-color-scheme: light)').matches}
+function paint(){tb.textContent=isLight()?'☾':'☀'}
+var saved=store('theme');if(saved)root.setAttribute('data-theme',saved);paint();
+tb.onclick=function(){var n=isLight()?'dark':'light';root.setAttribute('data-theme',n);store('theme',n);paint()};
+
+var roles=['Java Backend Developer','Spring Boot and Microservices','Kafka and Distributed Systems','REST API Designer'],ri=0,ci=0,del=false,el=document.getElementById('role');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=roles[0]}else{
+(function tick(){var w=roles[ri];ci+=del?-1:1;el.textContent=w.slice(0,ci);var d=del?35:75;
+if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;d=300}setTimeout(tick,d)})()}
+
+var nodes=document.querySelectorAll('.node');
+nodes.forEach(function(n){
+function pick(){nodes.forEach(function(x){x.classList.remove('on')});n.classList.add('on');document.getElementById('info').textContent=n.dataset.t}
+n.onclick=pick;n.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
+
+var skills=[['Java','java'],['Core Java and OOP','java'],['Multithreading','java'],['Lambda and Stream API','java'],['Spring Boot','java'],['Spring MVC','java'],['Spring Data JPA','java'],['Hibernate','java'],['J2EE, JSP, Servlets','java'],['JDBC','java'],
+['RESTful APIs','api'],['Microservices','api'],['Distributed Systems','api'],['Spring Security','api'],['JWT','api'],['OAuth2','api'],['Swagger','api'],
+['MySQL','data'],['SQL','data'],['Python','data'],
+['Apache Kafka','ops'],['Kubernetes','ops'],['CI/CD','ops'],['Git','ops'],['JUnit','ops'],
+['Angular','web'],['React.js','web'],['Node.js','web'],['JavaScript','web']];
+var chips=document.getElementById('chips');
+skills.forEach(function(s,i){var c=document.createElement('span');c.className='chip c-'+s[1];c.dataset.f=s[1];c.textContent=s[0];c.style.animationDelay=(i*20)+'ms';chips.appendChild(c)});
+document.getElementById('tabs').onclick=function(e){var b=e.target.closest('.tab');if(!b)return;
+document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-pressed',t===b)});
+chips.querySelectorAll('.chip').forEach(function(c){var show=b.dataset.f==='all'||c.dataset.f===b.dataset.f;c.classList.toggle('hide',!show);if(show){c.style.animation='none';void c.offsetWidth;c.style.animation=''}})};
+
+document.querySelectorAll('.job-btn').forEach(function(b){b.onclick=function(){
+document.querySelectorAll('.job-btn').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+document.querySelectorAll('.job').forEach(function(j){j.classList.toggle('on',j.dataset.j===b.dataset.j)})}});
+
+document.querySelectorAll('.proj').forEach(function(p){
+function t(){var o=p.classList.toggle('open');p.setAttribute('aria-expanded',o);p.querySelector('.more span').textContent=o?'Hide details':'Show details'}
+p.onclick=t;p.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');
+e.target.querySelectorAll('[data-n]').forEach(function(b){var n=+b.dataset.n,s=b.dataset.s,k=0;(function up(){k+=Math.max(1,Math.ceil(n/24));if(k>=n)k=n;b.textContent=k+s;if(k<n)setTimeout(up,35)})()});
+io.unobserve(e.target)})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+
+var links=[].slice.call(document.querySelectorAll('#nav a'));
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(function(s){so.observe(s)});
+})();
+</script>
+</body>
+</html>
