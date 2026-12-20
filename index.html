@@ -1,275 +1,2784 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sannidhi G | Java Backend Developer</title>
-<meta name="description" content="Sannidhi G, Software Developer in Bengaluru. Java, Spring Boot, Kafka, microservices and REST APIs.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
-<style>
-:root{--bg:#14123a;--bg2:#1d1a52;--card:#25226a;--ink:#f4f2ff;--mute:#b7b3e6;--violet:#8b6cff;--pink:#ff5aa5;--cyan:#27d9f0;--sun:#ffd23f;--line:rgba(255,255,255,.14);--glow:rgba(139,108,255,.35);
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff8ee;--bg2:#ffeccf;--card:#fff;--ink:#241b4d;--mute:#5d5589;--violet:#6a43ff;--pink:#e5287f;--cyan:#0a9ab3;--sun:#f5a300;--line:rgba(36,27,77,.16);--glow:rgba(106,67,255,.2)}}
-:root[data-theme="light"]{--bg:#fff8ee;--bg2:#ffeccf;--card:#fff;--ink:#241b4d;--mute:#5d5589;--violet:#6a43ff;--pink:#e5287f;--cyan:#0a9ab3;--sun:#f5a300;--line:rgba(36,27,77,.16);--glow:rgba(106,67,255,.2)}
-:root[data-theme="dark"]{--bg:#14123a;--bg2:#1d1a52;--card:#25226a;--ink:#f4f2ff;--mute:#b7b3e6;--violet:#8b6cff;--pink:#ff5aa5;--cyan:#27d9f0;--sun:#ffd23f;--line:rgba(255,255,255,.14);--glow:rgba(139,108,255,.35)}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.1;margin:0}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-section{padding:72px 0}
-h2{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:800;margin-bottom:28px}
-h2 span{background:linear-gradient(90deg,var(--pink),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:12px;height:58px}
-.logo{font:800 1.2rem "Bricolage Grotesque",sans-serif;text-decoration:none;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{padding:6px 12px;border-radius:99px;text-decoration:none;font-weight:500;font-size:.92rem;color:var(--mute);white-space:nowrap}
-nav a:hover,nav a.on{background:var(--violet);color:#fff}
-#theme{border:1px solid var(--line);background:var(--card);color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer;flex:none}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.hero{padding-top:48px;background:radial-gradient(60% 50% at 85% 10%,var(--glow),transparent),radial-gradient(50% 40% at 5% 90%,rgba(255,90,165,.22),transparent)}
-.hero .wrap{display:grid;gap:36px;align-items:center}
-@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
-.hi{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:.9rem}
-.hi b{color:var(--sun)}
-h1{font-size:clamp(2.6rem,10vw,4.8rem);font-weight:800;margin:16px 0 10px}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet) 50%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font:700 clamp(1.15rem,3.5vw,1.6rem) "Bricolage Grotesque",sans-serif;color:var(--cyan);min-height:1.5em}
-.role::after{content:"|";margin-left:2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.lead{color:var(--mute);max-width:52ch;margin:14px 0 24px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:12px 22px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .15s}
-.btn:active{transform:scale(.96)}
-.p{background:linear-gradient(90deg,var(--violet),var(--pink));color:#fff;box-shadow:0 8px 24px var(--glow)}
-.s{border-color:var(--cyan);color:var(--cyan)}
-.pipe{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 20px 50px var(--glow)}
-.pipe p{margin:0 0 10px;font-size:.88rem;color:var(--mute)}
-.pipe svg{width:100%;height:auto;display:block}
-.node{cursor:pointer}
-.node rect{transition:fill .2s}
-.node:hover rect,.node.on rect{fill:var(--c)}
-.node text{fill:var(--ink);font:700 13px "DM Sans",sans-serif;pointer-events:none}
-.node:hover text,.node.on text{fill:#fff}
-.dot{fill:var(--sun)}
-#info{margin-top:10px;min-height:3.2em;font-size:.95rem}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:-10px}
-@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{border-radius:20px;padding:20px 16px;color:#fff;text-align:center}
-.stat b{display:block;font:800 2.4rem "Bricolage Grotesque",sans-serif}
-.stat small{font-size:.9rem;opacity:.95}
-.stat:nth-child(1){background:linear-gradient(135deg,#6a43ff,#8b6cff)}
-.stat:nth-child(2){background:linear-gradient(135deg,#e5287f,#ff5aa5)}
-.stat:nth-child(3){background:linear-gradient(135deg,#0a9ab3,#27d9f0);color:#06242b}
-.stat:nth-child(4){background:linear-gradient(135deg,#f5a300,#ffd23f);color:#3a2800}
-.about{display:grid;gap:24px}
-@media(min-width:760px){.about{grid-template-columns:1.4fr 1fr}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
-.facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:99px;font:500 .92rem "DM Sans",sans-serif;cursor:pointer}
-.tab[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{padding:8px 16px;border-radius:12px;font-weight:700;font-size:.92rem;color:#fff;animation:pop .3s both}
-.chip.hide{display:none}
-@keyframes pop{from{transform:scale(.7);opacity:0}}
-.c-java{background:#e5287f}.c-api{background:#6a43ff}.c-data{background:#0a8aa3}.c-ops{background:#b87400}.c-web{background:#2a8a4f}
-.jobs{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
-.job-btn{flex:1 1 200px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:14px 16px;border-radius:16px;cursor:pointer;font:500 1rem "DM Sans",sans-serif}
-.job-btn b{display:block;font:700 1.1rem "Bricolage Grotesque",sans-serif}
-.job-btn small{color:var(--mute)}
-.job-btn[aria-selected="true"]{border-color:var(--pink);box-shadow:0 8px 24px rgba(255,90,165,.25)}
-.job{display:none}.job.on{display:block}
-.job ul{margin:0;padding-left:20px;display:grid;gap:10px}
-.job li::marker{color:var(--pink)}
-.grid{display:grid;gap:18px}
-@media(min-width:760px){.grid{grid-template-columns:1fr 1fr;align-items:start}}
-.proj{border-radius:24px;padding:24px;color:#fff;cursor:pointer;transition:transform .2s}
-.proj:hover{transform:translateY(-4px)}
-.proj:nth-child(1){background:linear-gradient(140deg,#5b34f0,#e5287f)}
-.proj:nth-child(2){background:linear-gradient(140deg,#0a7f96,#2a8a4f)}
-.proj h3{font-size:1.5rem;margin-bottom:6px}
-.proj .t{font-size:.88rem;opacity:.92;margin-bottom:12px}
-.proj ul{margin:12px 0 0;padding-left:20px;display:none;gap:8px}
-.proj.open ul{display:grid}
-.more{font-weight:700;font-size:.92rem;margin-top:12px}
-.contact{text-align:center;background:linear-gradient(135deg,#6a43ff,#e5287f);color:#fff;border-radius:28px;padding:44px 20px}
-.contact h2{margin-bottom:10px}
-.contact h2 span{background:none;color:#fff}
-.contact p{margin:0 auto 22px;max-width:46ch}
-.contact .btn{background:#fff;color:#2a1a7a;margin:4px}
-footer{text-align:center;color:var(--mute);padding:28px 20px 40px;font-size:.9rem}
-.rv{opacity:0;transform:translateY(18px);transition:.6s}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sannidhi G | Software Developer</title>
+  <meta name="description" content="Portfolio of Sannidhi G — Software Developer specializing in Java, Spring Boot, Microservices, Apache Kafka, and React." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       DESIGN TOKENS (DARK DEFAULT & LIGHT MODE)
+       ========================================= */
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-elevated: #f1f5f9;
+      --surface-glass: rgba(255, 255, 255, 0.82);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(99, 102, 241, 0.42);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-indigo: #4f46e5;
+      --accent-cyan: #0891b2;
+      --accent-emerald: #059669;
+      --accent-indigo-soft: rgba(79, 70, 229, 0.09);
+      --accent-cyan-soft: rgba(8, 145, 178, 0.09);
+      --accent-emerald-soft: rgba(5, 150, 105, 0.1);
+      --dot-color: rgba(15, 23, 42, 0.07);
+      --spotlight: rgba(99, 102, 241, 0.07);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --container: 1120px;
+      --nav-height: 68px;
+    }
+
+    html.dark {
+      --bg: #090b10;
+      --surface: #111520;
+      --surface-elevated: #171c2b;
+      --surface-glass: rgba(9, 11, 16, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(99, 102, 241, 0.45);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-indigo: #6366f1;
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #10b981;
+      --accent-indigo-soft: rgba(99, 102, 241, 0.14);
+      --accent-cyan-soft: rgba(34, 211, 238, 0.12);
+      --accent-emerald-soft: rgba(16, 185, 129, 0.13);
+      --dot-color: rgba(255, 255, 255, 0.065);
+      --spotlight: rgba(99, 102, 241, 0.12);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.42);
+    }
+
+    /* =========================================
+       BASE & RESET
+       ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Subtle Dot-Grid + Cursor Spotlight Background */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    .bg-spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(640px circle at var(--mx, 50%) var(--my, 18%), var(--spotlight), transparent 60%),
+        radial-gradient(520px circle at 82% 8%, var(--accent-cyan-soft), transparent 55%);
+      transition: background 0.15s ease;
+    }
+
+    /* Top Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 200;
+      background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan), var(--accent-emerald));
+      transition: width 0.08s linear;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       BUTTONS
+       ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-indigo), #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(99, 102, 241, 0.38);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      color: var(--text-secondary);
+      padding: 10px 14px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--accent-cyan);
+    }
+
+    .btn-sm {
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    /* =========================================
+       NAVBAR
+       ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.28);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan));
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-resume-btn {
+      display: none;
+    }
+
+    @media (min-width: 520px) {
+      .nav-resume-btn {
+        display: inline-flex;
+      }
+    }
+
+    .mobile-toggle {
+      display: inline-flex;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px 24px;
+      z-index: 99;
+      box-shadow: var(--shadow-md);
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--surface-elevated);
+      color: var(--text);
+    }
+
+    /* =========================================
+       SECTION COMMONS
+       ========================================= */
+    section {
+      padding: 76px 0;
+      scroll-margin-top: 72px;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      margin-top: 10px;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* =========================================
+       HERO SECTION
+       ========================================= */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2.2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--accent-indigo) 0%, var(--accent-cyan) 60%, var(--accent-emerald) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: clamp(0.84rem, 1.5vw, 1rem);
+      font-weight: 500;
+      color: var(--accent-cyan);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.6vw, 1.14rem);
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin: 0 auto 30px;
+      line-height: 1.7;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .quick-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .contact-chip:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    /* 4-Card Impact Metrics Ribbon */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      text-align: left;
+    }
+
+    @media (min-width: 560px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .metrics-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .metric-card {
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-indigo), var(--accent-cyan));
+      opacity: 0.7;
+    }
+
+    .metric-value {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .metric-value .accent {
+      color: var(--accent-emerald);
+    }
+
+    .metric-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .metric-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       ABOUT & CORE FOCUS
+       ========================================= */
+    .about-summary {
+      padding: 28px;
+      margin-bottom: 20px;
+      font-size: 1rem;
+      line-height: 1.78;
+      color: var(--text-secondary);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .pillars-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pillar-card {
+      padding: 24px;
+    }
+
+    .pillar-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+    }
+
+    .pillar-icon.cyan {
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+    }
+
+    .pillar-icon.emerald {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .pillar-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* =========================================
+       FILTER PILLS
+       ========================================= */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    .filter-pill.active {
+      background: var(--accent-indigo-soft);
+      border-color: var(--accent-indigo);
+      color: var(--accent-indigo);
+      font-weight: 600;
+    }
+
+    html.dark .filter-pill.active {
+      color: #a5b4fc;
+    }
+
+    /* =========================================
+       EXPERIENCE SECTION
+       ========================================= */
+    .experience-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .exp-card {
+      padding: 28px;
+    }
+
+    .exp-card.hidden-item {
+      display: none;
+    }
+
+    .exp-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 700px) {
+      .exp-top {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
+    .exp-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .exp-role {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .exp-company {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--accent-indigo);
+      margin-top: 2px;
+    }
+
+    html.dark .exp-company {
+      color: #818cf8;
+    }
+
+    .exp-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .exp-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface-elevated);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .exp-tab {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .exp-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exp-panel {
+      display: none;
+    }
+
+    .exp-panel.active {
+      display: block;
+    }
+
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .bullet-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-cyan);
+    }
+
+    .bullet-list strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Architecture Flow Diagram */
+    .arch-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 24px 18px;
+      overflow-x: auto;
+    }
+
+    .arch-flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 720px;
+    }
+
+    .arch-node {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .arch-node-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .arch-node-title {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .arch-node-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .arch-arrow {
+      flex-shrink: 0;
+      width: 34px;
+      height: 20px;
+    }
+
+    @keyframes dashMove {
+      to { stroke-dashoffset: -20; }
+    }
+
+    .dash-line {
+      stroke-dasharray: 5 5;
+      animation: dashMove 1.2s linear infinite;
+    }
+
+    /* Before vs After Modernization */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 700px) {
+      .compare-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .compare-card {
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+    }
+
+    .compare-card.after {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: var(--accent-emerald-soft);
+    }
+
+    .compare-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+      color: var(--text-muted);
+    }
+
+    .compare-card.after .compare-label {
+      color: var(--accent-emerald);
+    }
+
+    .compare-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .compare-card.after .compare-list {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* =========================================
+       SKILLS MATRIX
+       ========================================= */
+    .skills-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .skills-controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .skill-context-banner {
+      display: none;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--accent-indigo-soft);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      margin-bottom: 20px;
+    }
+
+    .skill-context-banner.visible {
+      display: flex;
+    }
+
+    .skill-context-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 3px;
+    }
+
+    .skill-context-desc {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .skill-group-card {
+      padding: 22px;
+    }
+
+    .skill-group-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .skill-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+    }
+
+    .skill-tag:hover,
+    .skill-tag.selected {
+      border-color: var(--accent-cyan);
+      color: var(--text);
+      background: var(--accent-cyan-soft);
+    }
+
+    /* =========================================
+       PROJECTS SECTION
+       ========================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .project-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .project-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .project-title {
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tech-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* =========================================
+       EDUCATION & LANGUAGES
+       ========================================= */
+    .edu-card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 26px;
+    }
+
+    @media (min-width: 720px) {
+      .edu-card {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      flex-shrink: 0;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-score {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .ring-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .edu-degree {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .edu-college {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin-top: 4px;
+    }
+
+    .edu-date {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .lang-row {
+        justify-content: flex-start;
+      }
+    }
+
+    .lang-pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-indigo-soft);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: var(--text);
+    }
+
+    /* =========================================
+       CONTACT SECTION
+       ========================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .contact-grid {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+
+    .contact-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-card {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .info-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .info-val {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .info-val:hover {
+      color: var(--accent-cyan);
+    }
+
+    .contact-form {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .form-error {
+      display: none;
+      font-size: 0.76rem;
+      color: #f43f5e;
+      margin-top: 5px;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    /* =========================================
+       FOOTER
+       ========================================= */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 720px) {
+      .footer-inner {
+        flex-direction: row;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* =========================================
+       MODALS
+       ========================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-dialog.resume-dialog {
+      max-width: 860px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Code contract box inside Stripe modal */
+    .code-box {
+      background: #0b1020;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: pre;
+    }
+
+    /* Flow steps inside project modals */
+    .flow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .flow-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* =========================================
+       CLEAN WHITE A4 RESUME PAPER SHEET
+       ========================================= */
+    .resume-backdrop {
+      background: #e2e8f0;
+      padding: 24px 16px;
+      overflow-y: auto;
+    }
+
+    html.dark .resume-backdrop {
+      background: #0c0f17;
+    }
+
+    .resume-paper {
+      background: #ffffff;
+      color: #0f172a;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 40px;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .resume-paper {
+        padding: 22px 18px;
+        font-size: 12px;
+      }
+    }
+
+    .rp-header {
+      text-align: center;
+      border-bottom: 1.5px solid #0f172a;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .rp-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #0f172a;
+    }
+
+    .rp-role {
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      letter-spacing: 0.04em;
+      margin-top: 3px;
+    }
+
+    .rp-contact {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .rp-section {
+      margin-bottom: 14px;
+    }
+
+    .rp-section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-bottom: 7px;
+    }
+
+    .rp-text {
+      color: #1e293b;
+      font-size: 12px;
+    }
+
+    .rp-skills p {
+      font-size: 12px;
+      color: #1e293b;
+      margin-bottom: 3px;
+    }
+
+    .rp-job {
+      margin-bottom: 11px;
+    }
+
+    .rp-job-head {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .rp-job-sub {
+      font-size: 11px;
+      font-style: italic;
+      color: #475569;
+      margin-bottom: 3px;
+    }
+
+    .rp-list {
+      list-style: disc;
+      padding-left: 18px;
+      margin-top: 3px;
+    }
+
+    .rp-list li {
+      font-size: 11.8px;
+      color: #1e293b;
+      margin-bottom: 3px;
+    }
+
+    /* =========================================
+       TOAST
+       ========================================= */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 400;
+      background: var(--surface);
+      border: 1px solid var(--accent-emerald);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent-emerald);
+    }
+
+    /* =========================================
+       REDUCED MOTION
+       ========================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .pulse-dot, .dash-line { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
+    /* =========================================
+       PRINT STYLES (PRINTS ONLY RESUME SHEET)
+       ========================================= */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #resume-paper, #resume-paper * {
+        visibility: visible !important;
+      }
+      #resume-modal {
+        display: block !important;
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #resume-paper {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 18px 24px !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<header><div class="wrap bar">
-<a class="logo" href="#top">SG</a>
-<nav id="nav"><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-<button id="theme" aria-label="Switch light or dark theme">☀</button>
-</div></header>
 
-<main id="top">
-<section class="hero"><div class="wrap">
-<div>
-<span class="hi"><b>●</b> Software Developer in Bengaluru</span>
-<h1>Hi, I'm <em>Sannidhi G</em></h1>
-<div class="role" id="role"></div>
-<p class="lead">I build fast, secure backend services in Java and Spring Boot, and connect them to clean frontends. About 2 years of experience with microservices, Kafka and enterprise systems.</p>
-<div class="btns"><a class="btn p" href="#projects">See my projects</a><a class="btn s" href="#contact">Get in touch</a></div>
-</div>
-<div class="pipe">
-<p>Tap a stage to see how I work with it</p>
-<svg viewBox="0 0 360 150" role="img" aria-label="Request flow from UI through API and Kafka to database">
-<path d="M30 75H330" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
-<circle class="dot" r="6"><animateMotion dur="3.2s" repeatCount="indefinite" path="M30 75H330"/></circle>
-<circle class="dot" r="6" style="fill:var(--cyan)"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M30 75H330"/></circle>
-<g class="node on" data-t="Angular and React dashboards that talk to the APIs. I built operational screens for routing rules and channel settings." style="--c:#2a8a4f" tabindex="0" role="button"><rect x="2" y="55" width="62" height="40" rx="12" fill="var(--bg2)" stroke="#2a8a4f" stroke-width="2"/><text x="33" y="79" text-anchor="middle">UI</text></g>
-<g class="node" data-t="REST APIs with Spring Boot, secured with Spring Security, JWT and OAuth2." style="--c:#6a43ff" tabindex="0" role="button"><rect x="96" y="55" width="62" height="40" rx="12" fill="var(--bg2)" stroke="#8b6cff" stroke-width="2"/><text x="127" y="79" text-anchor="middle">API</text></g>
-<g class="node" data-t="Apache Kafka for async messaging between microservices, which cut service latency by 25%." style="--c:#e5287f" tabindex="0" role="button"><rect x="192" y="55" width="62" height="40" rx="12" fill="var(--bg2)" stroke="#ff5aa5" stroke-width="2"/><text x="223" y="79" text-anchor="middle">Kafka</text></g>
-<g class="node" data-t="MySQL with JPA and Hibernate. I tune queries, indexes, pagination and transactions for throughput." style="--c:#0a8aa3" tabindex="0" role="button"><rect x="288" y="55" width="62" height="40" rx="12" fill="var(--bg2)" stroke="#27d9f0" stroke-width="2"/><text x="319" y="79" text-anchor="middle">DB</text></g>
-</svg>
-<div id="info">Angular and React dashboards that talk to the APIs. I built operational screens for routing rules and channel settings.</div>
-</div>
-</div></section>
+  <!-- Background Dot-Grid & Subtle Cursor Spotlight -->
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-spotlight" id="bg-spotlight" aria-hidden="true"></div>
 
-<div class="wrap"><div class="stats rv">
-<div class="stat"><b data-n="2" data-s="+">0</b><small>years of experience</small></div>
-<div class="stat"><b data-n="30" data-s="%">0</b><small>app performance gain</small></div>
-<div class="stat"><b data-n="25" data-s="%">0</b><small>lower service latency</small></div>
-<div class="stat"><b data-n="25" data-s="%">0</b><small>faster API responses</small></div>
-</div></div>
+  <!-- Reading Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-<section id="about"><div class="wrap">
-<h2 class="rv">About <span>me</span></h2>
-<div class="about rv">
-<div class="box"><p style="margin-top:0">I'm a software developer who enjoys backend work: designing REST APIs, keeping services reliable, and making databases fast. I've worked on distributed systems that route and translate messages, and on microservices that sit between users and APIs.</p><p style="margin-bottom:0">I also build the frontend side with Angular and React, so I can take a feature from database to screen.</p></div>
-<ul class="box facts">
-<li>📍 Bengaluru, India</li>
-<li>🎓 B.E. Information Science, VTU (2023)</li>
-<li>💼 Software Developer at Shahi</li>
-<li>🗣 English, Kannada, Hindi</li>
-</ul>
-</div>
-</div></section>
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toast-text">Copied to clipboard</span>
+  </div>
 
-<section id="skills"><div class="wrap">
-<h2 class="rv">My <span>skills</span></h2>
-<div class="tabs rv" id="tabs">
-<button class="tab" data-f="all" aria-pressed="true">All</button>
-<button class="tab" data-f="java" aria-pressed="false">Java</button>
-<button class="tab" data-f="api" aria-pressed="false">APIs and security</button>
-<button class="tab" data-f="data" aria-pressed="false">Data</button>
-<button class="tab" data-f="ops" aria-pressed="false">Messaging and DevOps</button>
-<button class="tab" data-f="web" aria-pressed="false">Frontend</button>
-</div>
-<div class="chips rv" id="chips"></div>
-</div></section>
+  <!-- =========================================
+       STICKY NAVBAR
+       ========================================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Sannidhi G Home">
+        <span class="brand-mark">SG</span>
+        <span>Sannidhi G</span>
+      </a>
 
-<section id="work"><div class="wrap">
-<h2 class="rv">Where I've <span>worked</span></h2>
-<div class="jobs rv" role="tablist">
-<button class="job-btn" role="tab" aria-selected="true" data-j="0"><b>Shahi</b><small>Software Developer · Sep 2025 to now</small></button>
-<button class="job-btn" role="tab" aria-selected="false" data-j="1"><b>Fidelity Investments</b><small>Developer Apprentice · Mar 2024 to Mar 2025</small></button>
-</div>
-<div class="box job on rv" data-j="0"><ul>
-<li>Built and maintained microservices that sit between end users and API services, improving application performance by 30%.</li>
-<li>Added Apache Kafka for asynchronous communication between services, cutting latency by 25% and improving reliability.</li>
-<li>Secured distributed services with Spring Security, JWT and OAuth2.</li>
-<li>Designed REST APIs and connected them to frontend apps, reducing API response times by 25%.</li>
-<li>Developed a Node.js CRUD framework that supplies data to downstream microservices.</li>
-</ul></div>
-<div class="box job" data-j="1"><ul>
-<li>Built REST APIs with Java, Spring Boot and Spring Data JPA for ISO 20022 (MT-MX) message translation and routing.</li>
-<li>Developed Angular dashboards used to configure routing rules, MQ connections and channel settings.</li>
-<li>Sped up APIs by tuning SQL queries, indexes, pagination and transaction handling.</li>
-<li>Implemented maker-checker (four-eye) authorization and audit logging for controlled changes and traceability.</li>
-<li>Worked across APIs, databases, message processing and frontends in a distributed enterprise system.</li>
-</ul></div>
-</div></section>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link active">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
 
-<section id="projects"><div class="wrap">
-<h2 class="rv">Things I've <span>built</span></h2>
-<div class="grid rv">
-<article class="proj" tabindex="0" role="button" aria-expanded="false">
-<h3>MyWallet</h3><div class="t">Smart expense tracker · Spring Boot, React.js, SQL, JWT, JPA, OpenAI API</div>
-<p style="margin:0">A full-stack app that tracks spending and sorts expenses with AI.</p>
-<ul><li>Full-stack expense app built with Spring Boot and React.js.</li><li>JWT authentication and access control for users and admins.</li><li>Dashboards for monthly spending trends and category breakdowns.</li><li>OpenAI API categorizes expenses automatically, so there is less manual work.</li></ul>
-<div class="more"><span>Show details</span></div>
-</article>
-<article class="proj" tabindex="0" role="button" aria-expanded="false">
-<h3>Email Marketing Platform</h3><div class="t">Node.js, Express.js, MailChimp API, EJS</div>
-<p style="margin:0">A custom platform for personalized promotional email campaigns.</p>
-<ul><li>Personalized campaigns based on customer data and preferences.</li><li>MailChimp APIs for bulk delivery, scheduling and engagement tracking.</li></ul>
-<div class="more"><span>Show details</span></div>
-</article>
-</div>
-</div></section>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle Light or Dark Mode">
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
 
-<section id="contact"><div class="wrap">
-<div class="contact rv">
-<h2><span>Let's work together</span></h2>
-<p>Looking for a Java backend developer? I'd love to hear about your project.</p>
-<a class="btn" href="mailto:sannidhi2001smg@gmail.com">Email me</a>
-<a class="btn" href="tel:+918088338427">Call +91 80883 38427</a>
-</div>
-</div></section>
-</main>
-<footer>© Sannidhi G</footer>
+        <button type="button" class="btn btn-primary btn-sm nav-resume-btn" data-open-modal="resume-modal">
+          Preview Resume
+        </button>
 
-<script>
-(function(){
-var root=document.documentElement,tb=document.getElementById('theme');
-function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-function isLight(){var t=root.getAttribute('data-theme');return t?t==='light':matchMedia('(prefers-color-scheme: light)').matches}
-function paint(){tb.textContent=isLight()?'☾':'☀'}
-var saved=store('theme');if(saved)root.setAttribute('data-theme',saved);paint();
-tb.onclick=function(){var n=isLight()?'dark':'light';root.setAttribute('data-theme',n);store('theme',n);paint()};
+        <button id="mobile-menu-btn" class="icon-btn mobile-toggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-var roles=['Java Backend Developer','Spring Boot and Microservices','Kafka and Distributed Systems','REST API Designer'],ri=0,ci=0,del=false,el=document.getElementById('role');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=roles[0]}else{
-(function tick(){var w=roles[ri];ci+=del?-1:1;el.textContent=w.slice(0,ci);var d=del?35:75;
-if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;d=300}setTimeout(tick,d)})()}
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+    <button type="button" class="btn btn-primary" style="margin-top:8px;" data-open-modal="resume-modal">Preview Resume</button>
+  </div>
 
-var nodes=document.querySelectorAll('.node');
-nodes.forEach(function(n){
-function pick(){nodes.forEach(function(x){x.classList.remove('on')});n.classList.add('on');document.getElementById('info').textContent=n.dataset.t}
-n.onclick=pick;n.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
+  <main id="top" class="container">
 
-var skills=[['Java','java'],['Core Java and OOP','java'],['Multithreading','java'],['Lambda and Stream API','java'],['Spring Boot','java'],['Spring MVC','java'],['Spring Data JPA','java'],['Hibernate','java'],['J2EE, JSP, Servlets','java'],['JDBC','java'],
-['RESTful APIs','api'],['Microservices','api'],['Distributed Systems','api'],['Spring Security','api'],['JWT','api'],['OAuth2','api'],['Swagger','api'],
-['MySQL','data'],['SQL','data'],['Python','data'],
-['Apache Kafka','ops'],['Kubernetes','ops'],['CI/CD','ops'],['Git','ops'],['JUnit','ops'],
-['Angular','web'],['React.js','web'],['Node.js','web'],['JavaScript','web']];
-var chips=document.getElementById('chips');
-skills.forEach(function(s,i){var c=document.createElement('span');c.className='chip c-'+s[1];c.dataset.f=s[1];c.textContent=s[0];c.style.animationDelay=(i*20)+'ms';chips.appendChild(c)});
-document.getElementById('tabs').onclick=function(e){var b=e.target.closest('.tab');if(!b)return;
-document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-pressed',t===b)});
-chips.querySelectorAll('.chip').forEach(function(c){var show=b.dataset.f==='all'||c.dataset.f===b.dataset.f;c.classList.toggle('hide',!show);if(show){c.style.animation='none';void c.offsetWidth;c.style.animation=''}})};
+    <!-- =========================================
+         1. HERO SECTION
+         ========================================= -->
+    <section class="hero" aria-label="Introduction">
+      <div class="status-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Available for Software Developer Roles &bull; Bengaluru, India</span>
+      </div>
 
-document.querySelectorAll('.job-btn').forEach(function(b){b.onclick=function(){
-document.querySelectorAll('.job-btn').forEach(function(x){x.setAttribute('aria-selected',x===b)});
-document.querySelectorAll('.job').forEach(function(j){j.classList.toggle('on',j.dataset.j===b.dataset.j)})}});
+      <h1 class="hero-h1">
+        Hi, I'm <span class="gradient-text">Sannidhi G</span>
+      </h1>
 
-document.querySelectorAll('.proj').forEach(function(p){
-function t(){var o=p.classList.toggle('open');p.setAttribute('aria-expanded',o);p.querySelector('.more span').textContent=o?'Hide details':'Show details'}
-p.onclick=t;p.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+      <p class="hero-role">Software Developer | Java &bull; Spring Boot &bull; Microservices &bull; React</p>
 
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');
-e.target.querySelectorAll('[data-n]').forEach(function(b){var n=+b.dataset.n,s=b.dataset.s,k=0;(function up(){k+=Math.max(1,Math.ceil(n/24));if(k>=n)k=n;b.textContent=k+s;if(k<n)setTimeout(up,35)})()});
-io.unobserve(e.target)})},{threshold:.15});
-document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
+      <p class="hero-lead">
+        Building secure, scalable backend systems and enterprise web applications across BFSI and ERP (SCM/CRM) domains&mdash;from Java 21 virtual threads and Apache Kafka pipelines to React and TypeScript dashboards.
+      </p>
 
-var links=[].slice.call(document.querySelectorAll('#nav a'));
-var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('section[id]').forEach(function(s){so.observe(s)});
-})();
-</script>
+      <div class="hero-ctas">
+        <button type="button" class="btn btn-primary" data-open-modal="resume-modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          Preview Resume
+        </button>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        <a href="#experience" class="btn btn-ghost">View Experience &darr;</a>
+      </div>
+
+      <div class="quick-contact-row">
+        <button type="button" class="contact-chip" id="hero-copy-email" title="Click to copy email">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-10 7L2 7"></path>
+          </svg>
+          sannidhi2001smg@gmail.com
+        </button>
+        <a href="tel:+918088338427" class="contact-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          +91 8088338427
+        </a>
+        <span class="contact-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Bengaluru, Karnataka, India
+        </span>
+      </div>
+
+      <!-- 4-Card Animated Impact Metrics Ribbon -->
+      <div id="impact-ribbon" class="metrics-grid reveal">
+        <div class="card metric-card">
+          <div class="metric-value"><span class="counter" data-target="60">0</span><span class="accent">%</span></div>
+          <div class="metric-label">Data Over-Fetching Reduced</div>
+          <div class="metric-sub">SOAP &rarr; REST migration at Fidelity</div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-value"><span class="counter" data-target="40">0</span><span class="accent">%</span></div>
+          <div class="metric-label">Faster API Responses</div>
+          <div class="metric-sub">Struts &rarr; Spring Boot modernization</div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-value"><span class="counter" data-target="30">0</span><span class="accent">%</span></div>
+          <div class="metric-label">App Performance Boost</div>
+          <div class="metric-sub">Middleware microservices at Shahi</div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-value"><span class="counter" data-target="25">0</span><span class="accent">%</span></div>
+          <div class="metric-label">Service Latency Reduced</div>
+          <div class="metric-sub">Apache Kafka async messaging</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         2. ABOUT & CORE FOCUS SECTION
+         ========================================= -->
+    <section id="about" class="reveal">
+      <div class="section-header">
+        <span class="section-eyebrow">01 / Profile</span>
+        <h2 class="section-title">About &amp; Core Focus</h2>
+        <p class="section-subtitle">Software Developer &bull; 2+ Years Experience</p>
+      </div>
+
+      <div class="card about-summary">
+        Software Developer with 2+ years of experience building secure, scalable backend and enterprise applications across <strong>BFSI</strong> and <strong>ERP (SCM/CRM)</strong> domains. Hands-on with Java 8/11/21, Spring Boot, Spring Data JPA, Hibernate, REST APIs, microservices, Apache Kafka, JWT and OAuth2, and SQL/MySQL. Builds React and TypeScript user interfaces. Experienced in Agile delivery, CI/CD, JUnit and Mockito testing, and turning business requirements into solutions.
+      </div>
+
+      <div class="pillars-grid">
+        <div class="card pillar-card">
+          <div class="pillar-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="8" rx="2"></rect>
+              <rect x="2" y="14" width="20" height="8" rx="2"></rect>
+              <line x1="6" y1="6" x2="6.01" y2="6"></line>
+              <line x1="6" y1="18" x2="6.01" y2="18"></line>
+            </svg>
+          </div>
+          <h3>Backend &amp; Microservices</h3>
+          <p>Java 8/11/21 (Virtual Threads), Spring Boot, Spring Data JPA, Hibernate, RESTful APIs, Apache Kafka, JVM &amp; GC Tuning.</p>
+        </div>
+
+        <div class="card pillar-card">
+          <div class="pillar-icon cyan">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="9" y1="21" x2="9" y2="9"></line>
+            </svg>
+          </div>
+          <h3>Full-Stack Enterprise UI</h3>
+          <p>React.js, TypeScript, Ant Design, Angular, Node.js, TypeORM, integrating dashboards with MySQL-backed APIs.</p>
+        </div>
+
+        <div class="card pillar-card">
+          <div class="pillar-icon emerald">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <h3>Security, Quality &amp; Delivery</h3>
+          <p>JWT, OAuth2, SQL Query Optimization, JUnit &amp; Mockito (~70% coverage), CI/CD (Jenkins, GitLab, Git), Agile/Jira.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         3. EXPERIENCE SECTION
+         ========================================= -->
+    <section id="experience" class="reveal">
+      <div class="section-header">
+        <span class="section-eyebrow">02 / Career</span>
+        <h2 class="section-title">Professional Experience</h2>
+        <p class="section-subtitle">Enterprise ERP and BFSI software engineering delivery.</p>
+      </div>
+
+      <div class="filter-row" role="tablist" aria-label="Filter Experience">
+        <button type="button" class="filter-pill active" data-exp-filter="all">All</button>
+        <button type="button" class="filter-pill" data-exp-filter="shahi">Shahi Exports</button>
+        <button type="button" class="filter-pill" data-exp-filter="fidelity">Fidelity Investments</button>
+        <button type="button" class="filter-pill" data-exp-filter="backend">Backend &amp; Java</button>
+        <button type="button" class="filter-pill" data-exp-filter="frontend">Frontend &amp; ERP</button>
+        <button type="button" class="filter-pill" data-exp-filter="cicd">CI/CD &amp; Testing</button>
+      </div>
+
+      <div class="experience-list">
+        <!-- Shahi Exports Pvt. Ltd. -->
+        <article class="card exp-card" data-exp-tags="shahi backend frontend">
+          <div class="exp-top">
+            <div>
+              <span class="exp-badge">Enterprise ERP &bull; SCM / CRM</span>
+              <h3 class="exp-role">Software Developer</h3>
+              <p class="exp-company">Shahi Exports Pvt. Ltd.</p>
+            </div>
+            <div class="exp-meta">September 2025 &ndash; Present</div>
+          </div>
+
+          <div class="exp-tabs" role="tablist">
+            <button type="button" class="exp-tab active" data-tab-group="shahi" data-tab-target="shahi-bullets">Highlights</button>
+            <button type="button" class="exp-tab" data-tab-group="shahi" data-tab-target="shahi-arch">Architecture Flow</button>
+          </div>
+
+          <div id="shahi-bullets" class="exp-panel active" data-panel-group="shahi">
+            <ul class="bullet-list">
+              <li>Develop and maintain middleware microservices connecting user-facing applications with downstream API services, contributing to a <strong>30% improvement in application performance</strong>.</li>
+              <li>Work on development and enhancement of enterprise ERP solutions and modules, including sales, sourcing, catalog, and inventory, in SCM and CRM workflows and WFX ERP; integrated buyers through API integrations, enabling seamless data exchange between ERP and external business systems.</li>
+              <li>Build and enhance React.js, TypeScript, and Ant Design dashboards, integrating frontend workflows with backend APIs and MySQL databases.</li>
+              <li>Implement Apache Kafka for asynchronous communication between microservices, improving inter-service reliability and contributing to a <strong>25% reduction in service latency</strong>.</li>
+              <li>Strong communication and stakeholder management skills, with the ability to effectively translate business requirements into technical solutions and bridge the gap between business and IT teams.</li>
+              <li>Follow Agile methodologies with Jira and participate in daily stand-ups, sprint planning, and retrospectives.</li>
+            </ul>
+          </div>
+
+          <div id="shahi-arch" class="exp-panel" data-panel-group="shahi">
+            <div class="arch-box">
+              <div class="arch-flow">
+                <div class="arch-node">
+                  <div class="arch-node-tag">Frontend</div>
+                  <div class="arch-node-title">React.js + TypeScript + Ant Design UI</div>
+                  <div class="arch-node-sub">Enterprise Dashboards</div>
+                </div>
+                <svg class="arch-arrow" viewBox="0 0 34 20" aria-hidden="true">
+                  <line x1="0" y1="10" x2="25" y2="10" stroke="#22d3ee" stroke-width="2" class="dash-line"/>
+                  <polygon points="24,5 34,10 24,15" fill="#22d3ee"/>
+                </svg>
+                <div class="arch-node">
+                  <div class="arch-node-tag">Middleware</div>
+                  <div class="arch-node-title">Middleware Microservices</div>
+                  <div class="arch-node-sub">Java / Spring Boot</div>
+                </div>
+                <svg class="arch-arrow" viewBox="0 0 34 20" aria-hidden="true">
+                  <line x1="0" y1="10" x2="25" y2="10" stroke="#6366f1" stroke-width="2" class="dash-line"/>
+                  <polygon points="24,5 34,10 24,15" fill="#6366f1"/>
+                </svg>
+                <div class="arch-node">
+                  <div class="arch-node-tag">Async Bus</div>
+                  <div class="arch-node-title">Apache Kafka Async Bus</div>
+                  <div class="arch-node-sub">25% Lower Latency</div>
+                </div>
+                <svg class="arch-arrow" viewBox="0 0 34 20" aria-hidden="true">
+                  <line x1="0" y1="10" x2="25" y2="10" stroke="#10b981" stroke-width="2" class="dash-line"/>
+                  <polygon points="24,5 34,10 24,15" fill="#10b981"/>
+                </svg>
+                <div class="arch-node">
+                  <div class="arch-node-tag">Systems &amp; Data</div>
+                  <div class="arch-node-title">WFX ERP &amp; External Buyer APIs</div>
+                  <div class="arch-node-sub">MySQL Databases</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Fidelity Investments -->
+        <article class="card exp-card" data-exp-tags="fidelity backend cicd">
+          <div class="exp-top">
+            <div>
+              <span class="exp-badge">BFSI &bull; Apprenticeship</span>
+              <h3 class="exp-role">Software Developer Trainee (Apprenticeship)</h3>
+              <p class="exp-company">Fidelity Investments</p>
+            </div>
+            <div class="exp-meta">March 2024 &ndash; March 2025</div>
+          </div>
+
+          <div class="exp-tabs" role="tablist">
+            <button type="button" class="exp-tab active" data-tab-group="fidelity" data-tab-target="fidelity-bullets">Highlights</button>
+            <button type="button" class="exp-tab" data-tab-group="fidelity" data-tab-target="fidelity-modern">Before vs. After Modernization</button>
+          </div>
+
+          <div id="fidelity-bullets" class="exp-panel active" data-panel-group="fidelity">
+            <ul class="bullet-list">
+              <li>Built backend modules for internal financial applications and migrated legacy Struts components to modular Spring Boot REST services, converting SOAP APIs into RESTful endpoints and <strong>reducing data over-fetching by 60%</strong> and <strong>improving API response times by 40%</strong>.</li>
+              <li>Contributed to Java runtime modernization from Java 11 to Java 21, leveraging virtual threads and optimizing memory, garbage collection, and thread-pool configurations.</li>
+              <li>Automated large-scale batch processing and integrated banking and payment APIs to support reliable transaction processing.</li>
+              <li>Developed CI/CD pipelines using Git, GitLab, and Jenkins to streamline build and deployment workflows.</li>
+              <li>Wrote unit tests for service-layer components using JUnit and Mockito, contributing to approximately <strong>70% unit test coverage</strong>.</li>
+            </ul>
+          </div>
+
+          <div id="fidelity-modern" class="exp-panel" data-panel-group="fidelity">
+            <div class="compare-grid">
+              <div class="compare-card">
+                <div class="compare-label">Before &bull; Legacy Stack</div>
+                <ul class="compare-list">
+                  <li>&times;&nbsp; Struts Monolith</li>
+                  <li>&times;&nbsp; SOAP XML</li>
+                  <li>&times;&nbsp; Java 11 Platform Threads</li>
+                  <li>&times;&nbsp; Manual Steps</li>
+                </ul>
+              </div>
+              <div class="compare-card after">
+                <div class="compare-label">After &bull; Modernized Stack</div>
+                <ul class="compare-list">
+                  <li>&#10003;&nbsp; Spring Boot Microservices</li>
+                  <li>&#10003;&nbsp; Lean REST JSON (60% less over-fetching)</li>
+                  <li>&#10003;&nbsp; Java 21 Virtual Threads</li>
+                  <li>&#10003;&nbsp; GitLab + Jenkins CI/CD &amp; ~70% JUnit/Mockito Coverage</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================
+         4. SKILLS MATRIX SECTION
+         ========================================= -->
+    <section id="skills" class="reveal">
+      <div class="section-header">
+        <span class="section-eyebrow">03 / Stack</span>
+        <h2 class="section-title">Skills Matrix</h2>
+        <p class="section-subtitle">Click any skill to see where it was applied across work and projects.</p>
+      </div>
+
+      <div class="skills-controls">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="skill-search" type="text" class="search-input" placeholder="Filter skills, e.g. Kafka, Java 21, React..." aria-label="Filter skills" />
+        </div>
+      </div>
+
+      <div class="filter-row" id="skill-category-pills" role="tablist" aria-label="Skill Categories"></div>
+
+      <div id="skill-context-banner" class="skill-context-banner" role="region" aria-live="polite">
+        <div>
+          <div id="skill-context-title" class="skill-context-title"></div>
+          <div id="skill-context-desc" class="skill-context-desc"></div>
+        </div>
+        <button type="button" id="close-skill-banner" class="btn-ghost btn-sm" aria-label="Close skill context">&times;</button>
+      </div>
+
+      <div id="skills-grid" class="skills-grid"></div>
+    </section>
+
+    <!-- =========================================
+         5. PROJECTS SECTION
+         ========================================= -->
+    <section id="projects" class="reveal">
+      <div class="section-header">
+        <span class="section-eyebrow">04 / Projects</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">Hands-on backend API integrations and full-stack platforms.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card project-card">
+          <div>
+            <span class="project-eyebrow">Backend &bull; Payments</span>
+            <h3 class="project-title">Stripe Payment Integration Backend</h3>
+            <p class="project-desc">
+              Developed a Spring Boot backend integrating Stripe APIs to initiate customer payments and process payment responses through REST endpoints. Implemented request validation and exception handling for payment operations, returning consistent success and failure responses to consuming applications.
+            </p>
+            <div class="tech-row">
+              <span class="tech-badge">Java</span>
+              <span class="tech-badge">Spring Boot</span>
+              <span class="tech-badge">Stripe API</span>
+              <span class="tech-badge">REST APIs</span>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-modal="stripe-modal">
+              Inspect Details &rarr;
+            </button>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div>
+            <span class="project-eyebrow">Full-Stack &bull; Messaging</span>
+            <h3 class="project-title">Email Marketing Platform</h3>
+            <p class="project-desc">
+              Built an email campaign platform integrating MailChimp APIs for personalized bulk delivery, campaign scheduling and engagement tracking.
+            </p>
+            <div class="tech-row">
+              <span class="tech-badge">Node.js</span>
+              <span class="tech-badge">Express.js</span>
+              <span class="tech-badge">MailChimp API</span>
+              <span class="tech-badge">EJS</span>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-modal="mailchimp-modal">
+              Inspect Details &rarr;
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================
+         6. EDUCATION & LANGUAGES SECTION
+         ========================================= -->
+    <section id="education" class="reveal">
+      <div class="section-header">
+        <span class="section-eyebrow">05 / Background</span>
+        <h2 class="section-title">Education &amp; Languages</h2>
+      </div>
+
+      <div class="card edu-card">
+        <div class="ring-wrap" aria-label="CGPA 8.46 out of 10">
+          <svg width="126" height="126" viewBox="0 0 126 126">
+            <circle cx="63" cy="63" r="54" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="9"></circle>
+            <circle id="cgpa-ring" cx="63" cy="63" r="54" fill="none" stroke="url(#cgpaGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="339.29" style="transition: stroke-dashoffset 1.2s cubic-bezier(0.22,1,0.36,1);"></circle>
+            <defs>
+              <linearGradient id="cgpaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6366f1"></stop>
+                <stop offset="60%" stop-color="#22d3ee"></stop>
+                <stop offset="100%" stop-color="#10b981"></stop>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-score">8.46</span>
+            <span class="ring-label">CGPA / 10</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="edu-degree">Bachelor of Engineering (B.E.) &mdash; Information Science &amp; Engineering</h3>
+          <p class="edu-college">Kalpataru Institute of Technology, VTU</p>
+          <p class="edu-date">Aug 2019 &ndash; Aug 2023</p>
+
+          <div class="lang-row" aria-label="Spoken Languages">
+            <span class="lang-pill">English</span>
+            <span class="lang-pill">Kannada</span>
+            <span class="lang-pill">Hindi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         7. CONTACT SECTION
+         ========================================= -->
+    <section id="contact" class="reveal">
+      <div class="section-header">
+        <span class="section-eyebrow">06 / Contact</span>
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="section-subtitle">Open to discussing Software Developer opportunities in backend and full-stack engineering.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-col">
+          <div class="card info-card">
+            <div>
+              <div class="info-label">Email</div>
+              <a href="mailto:sannidhi2001smg@gmail.com" class="info-val">sannidhi2001smg@gmail.com</a>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="contact-copy-email">Copy</button>
+          </div>
+
+          <div class="card info-card">
+            <div>
+              <div class="info-label">Phone</div>
+              <a href="tel:+918088338427" class="info-val">+91 8088338427</a>
+            </div>
+          </div>
+
+          <div class="card info-card">
+            <div>
+              <div class="info-label">Location</div>
+              <div class="info-val">Bengaluru, Karnataka, India</div>
+            </div>
+          </div>
+
+          <div class="card info-card" style="justify-content:center;">
+            <button type="button" class="btn btn-primary" style="width:100%;" data-open-modal="resume-modal">
+              Preview Resume
+            </button>
+          </div>
+        </div>
+
+        <form id="contact-form" class="card contact-form" novalidate>
+          <div class="form-group">
+            <label for="c-name">Name</label>
+            <input id="c-name" type="text" class="form-control" placeholder="Your full name" />
+            <div id="err-name" class="form-error">Please enter your name.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="c-email">Email</label>
+            <input id="c-email" type="email" class="form-control" placeholder="you@company.com" />
+            <div id="err-email" class="form-error">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" rows="4" class="form-control" placeholder="Hi Sannidhi, I'd like to discuss..."></textarea>
+            <div id="err-message" class="form-error">Please enter a message (at least 10 characters).</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================
+       FOOTER
+       ========================================= -->
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Sannidhi G &bull; Bengaluru, Karnataka, India</div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button type="button" data-open-modal="resume-modal">Preview Resume</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       MODAL: STRIPE PAYMENT INTEGRATION
+       ========================================= -->
+  <div id="stripe-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="stripe-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="stripe-modal-title" class="modal-title">Stripe Payment Integration Backend</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:16px;">
+          Request, validation, and response flow using Java, Spring Boot, Stripe API, and REST endpoints.
+        </p>
+        <div class="flow-steps">
+          <div class="flow-step"><span class="flow-num">1</span><div><strong>Client Request:</strong> Consuming application sends payment initiation payload to REST endpoint.</div></div>
+          <div class="flow-step"><span class="flow-num">2</span><div><strong>Request Validation:</strong> Spring Boot validates required payment fields and rejects malformed inputs.</div></div>
+          <div class="flow-step"><span class="flow-num">3</span><div><strong>Stripe API Call:</strong> Backend integrates Stripe API to initiate customer payment and capture status.</div></div>
+          <div class="flow-step"><span class="flow-num">4</span><div><strong>Consistent Response:</strong> Exception handling returns standardized success or failure JSON responses.</div></div>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);margin-bottom:8px;">
+          Illustrative Architecture Pattern &mdash; API JSON Contract Preview
+        </div>
+        <div class="code-box">{
+  "status": "SUCCESS",
+  "message": "Payment initiated successfully",
+  "data": {
+    "paymentId": "pi_example_reference",
+    "amount": 1500,
+    "currency": "INR"
+  }
+}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL: EMAIL MARKETING PLATFORM
+       ========================================= -->
+  <div id="mailchimp-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="mailchimp-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="mailchimp-modal-title" class="modal-title">Email Marketing Platform</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:16px;">
+          Campaign lifecycle pipeline built with Node.js, Express.js, MailChimp API, and EJS templates.
+        </p>
+        <div class="flow-steps">
+          <div class="flow-step"><span class="flow-num">1</span><div><strong>Compose:</strong> Create email campaign content using EJS templates.</div></div>
+          <div class="flow-step"><span class="flow-num">2</span><div><strong>Personalize:</strong> Prepare personalized bulk delivery payloads for recipients.</div></div>
+          <div class="flow-step"><span class="flow-num">3</span><div><strong>Schedule:</strong> Configure campaign timing and dispatch schedule.</div></div>
+          <div class="flow-step"><span class="flow-num">4</span><div><strong>MailChimp Dispatch:</strong> Send campaigns reliably via MailChimp API integration.</div></div>
+          <div class="flow-step"><span class="flow-num">5</span><div><strong>Engagement Tracking:</strong> Monitor campaign delivery and recipient engagement metrics.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL: RESUME PREVIEW (CLEAN WHITE A4)
+       ========================================= -->
+  <div id="resume-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="modal-dialog resume-dialog">
+      <div class="modal-header no-print">
+        <h3 id="resume-modal-title" class="modal-title">Resume Preview</h3>
+        <div class="modal-actions">
+          <button type="button" id="print-resume-btn" class="btn btn-primary btn-sm">Print</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal>Close</button>
+        </div>
+      </div>
+
+      <div class="resume-backdrop">
+        <div id="resume-paper" class="resume-paper">
+          <div class="rp-header">
+            <div class="rp-name">SANNIDHI G</div>
+            <div class="rp-role">SOFTWARE DEVELOPER | JAVA | SPRING BOOT | MICROSERVICES | REACT</div>
+            <div class="rp-contact">Bengaluru, Karnataka, India | +91 8088338427 | sannidhi2001smg@gmail.com</div>
+          </div>
+
+          <div class="rp-section">
+            <div class="rp-section-title">Professional Summary</div>
+            <p class="rp-text">
+              Software Developer with 2+ years of experience building secure, scalable backend and enterprise applications across BFSI and ERP (SCM/CRM) domains. Hands-on with Java 8/11/21, Spring Boot, Spring Data JPA, Hibernate, REST APIs, microservices, Apache Kafka, JWT and OAuth2, and SQL/MySQL. Builds React and TypeScript user interfaces. Experienced in Agile delivery, CI/CD, JUnit and Mockito testing, and turning business requirements into solutions.
+            </p>
+          </div>
+
+          <div class="rp-section rp-skills">
+            <div class="rp-section-title">Technical Skills</div>
+            <p><strong>Languages:</strong> Java 8+, C, TypeScript, Python, SQL</p>
+            <p><strong>Java &amp; Backend:</strong> Core Java, Java 11/21, Virtual Threads, OOP, Collections, Multithreading, Stream API, Spring Boot, Spring MVC, Spring Data JPA, Hibernate, JDBC, JVM and GC Tuning</p>
+            <p><strong>Frontend:</strong> React.js, TypeScript, JavaScript, HTML5, CSS3, Ant Design, Angular</p>
+            <p><strong>APIs &amp; Architecture:</strong> RESTful APIs, SOAP, Microservices, API Gateway, Distributed Systems, Swagger, Node.js, TypeORM</p>
+            <p><strong>Database &amp; Security:</strong> MySQL, SQL Query Optimization, JWT, OAuth2</p>
+            <p><strong>DevOps &amp; Testing:</strong> Apache Kafka, Linux, CI/CD, Jenkins, GitLab, Git, GitHub, Postman, JUnit, Mockito, Unit Testing</p>
+          </div>
+
+          <div class="rp-section">
+            <div class="rp-section-title">Professional Experience</div>
+
+            <div class="rp-job">
+              <div class="rp-job-head">
+                <span>Software Developer | Shahi Exports Pvt. Ltd.</span>
+                <span>September 2025 &ndash; Present</span>
+              </div>
+              <ul class="rp-list">
+                <li>Develop and maintain middleware microservices connecting user-facing applications with downstream API services, contributing to a 30% improvement in application performance.</li>
+                <li>Work on development and enhancement of enterprise ERP solutions and modules, including sales, sourcing, catalog, and inventory, in SCM and CRM workflows and WFX ERP; integrated buyers through API integrations, enabling seamless data exchange between ERP and external business systems.</li>
+                <li>Build and enhance React.js, TypeScript, and Ant Design dashboards, integrating frontend workflows with backend APIs and MySQL databases.</li>
+                <li>Implement Apache Kafka for asynchronous communication between microservices, improving inter-service reliability and contributing to a 25% reduction in service latency.</li>
+                <li>Strong communication and stakeholder management skills, with the ability to effectively translate business requirements into technical solutions and bridge the gap between business and IT teams.</li>
+                <li>Follow Agile methodologies with Jira and participate in daily stand-ups, sprint planning, and retrospectives.</li>
+              </ul>
+            </div>
+
+            <div class="rp-job">
+              <div class="rp-job-head">
+                <span>Software Developer Trainee | Fidelity Investments</span>
+                <span>March 2024 &ndash; March 2025</span>
+              </div>
+              <div class="rp-job-sub">Apprenticeship</div>
+              <ul class="rp-list">
+                <li>Built backend modules for internal financial applications and migrated legacy Struts components to modular Spring Boot REST services, converting SOAP APIs into RESTful endpoints and reducing data over-fetching by 60% and improving API response times by 40%.</li>
+                <li>Contributed to Java runtime modernization from Java 11 to Java 21, leveraging virtual threads and optimizing memory, garbage collection, and thread-pool configurations.</li>
+                <li>Automated large-scale batch processing and integrated banking and payment APIs to support reliable transaction processing.</li>
+                <li>Developed CI/CD pipelines using Git, GitLab, and Jenkins to streamline build and deployment workflows.</li>
+                <li>Wrote unit tests for service-layer components using JUnit and Mockito, contributing to approximately 70% unit test coverage.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rp-section">
+            <div class="rp-section-title">Projects</div>
+            <div class="rp-job">
+              <div class="rp-job-head">
+                <span>Stripe Payment Integration Backend</span>
+                <span>Java, Spring Boot, Stripe API, REST APIs</span>
+              </div>
+              <ul class="rp-list">
+                <li>Developed a Spring Boot backend integrating Stripe APIs to initiate customer payments and process payment responses through REST endpoints.</li>
+                <li>Implemented request validation and exception handling for payment operations, returning consistent success and failure responses to consuming applications.</li>
+              </ul>
+            </div>
+            <div class="rp-job" style="margin-bottom:0;">
+              <div class="rp-job-head">
+                <span>Email Marketing Platform</span>
+                <span>Node.js, Express.js, MailChimp API, EJS</span>
+              </div>
+              <ul class="rp-list">
+                <li>Built an email campaign platform integrating MailChimp APIs for personalized bulk delivery, campaign scheduling and engagement tracking.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rp-section" style="margin-bottom:0;">
+            <div class="rp-section-title">Education</div>
+            <div class="rp-job-head">
+              <span>Bachelor of Engineering (B.E.) &ndash; Information Science &amp; Engineering</span>
+              <span>Aug 2019 &ndash; Aug 2023 | CGPA: 8.46</span>
+            </div>
+            <p class="rp-text" style="margin-top:2px;">Kalpataru Institute of Technology, VTU</p>
+            <p class="rp-text" style="margin-top:6px;"><strong>Spoken Languages:</strong> English, Kannada, Hindi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       VANILLA JAVASCRIPT
+       ========================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. THEME TOGGLE (DARK DEFAULT + LOCALSTORAGE) */
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+
+      function applyTheme(theme) {
+        if (theme === 'light') {
+          root.classList.remove('dark');
+          iconSun.style.display = 'none';
+          iconMoon.style.display = 'block';
+        } else {
+          root.classList.add('dark');
+          iconSun.style.display = 'block';
+          iconMoon.style.display = 'none';
+        }
+      }
+
+      const savedTheme = localStorage.getItem('sg_portfolio_theme');
+      applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+      themeBtn.addEventListener('click', () => {
+        const next = root.classList.contains('dark') ? 'light' : 'dark';
+        localStorage.setItem('sg_portfolio_theme', next);
+        applyTheme(next);
+      });
+
+      /* 2. CURSOR SPOTLIGHT */
+      const spotlight = document.getElementById('bg-spotlight');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion && spotlight) {
+        window.addEventListener('mousemove', (e) => {
+          spotlight.style.setProperty('--mx', e.clientX + 'px');
+          spotlight.style.setProperty('--my', e.clientY + 'px');
+        }, { passive: true });
+      }
+
+      /* 3. MOBILE DRAWER */
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+      mobileDrawer.querySelectorAll('a, button').forEach((el) => {
+        el.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* 4. SCROLL PROGRESS BAR & SCROLL SPY */
+      const progressBar = document.getElementById('scroll-progress');
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function onScroll() {
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = maxScroll > 0 ? `${(scrollTop / maxScroll) * 100}%` : '0%';
+
+        let currentId = 'about';
+        sections.forEach((sec) => {
+          if (scrollTop >= sec.offsetTop - 160) {
+            currentId = sec.id;
+          }
+        });
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* 5. INTERSECTION OBSERVER: REVEAL, COUNTERS & CGPA RING */
+      let countersDone = false;
+      function animateCounters() {
+        if (countersDone) return;
+        countersDone = true;
+        document.querySelectorAll('.counter').forEach((el) => {
+          const target = Number(el.dataset.target || 0);
+          if (prefersReducedMotion) {
+            el.textContent = String(target);
+            return;
+          }
+          const duration = 1000;
+          const start = performance.now();
+          function tick(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (p < 1) requestAnimationFrame(tick);
+            else el.textContent = String(target);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            if (entry.target.id === 'impact-ribbon') {
+              animateCounters();
+            }
+            if (entry.target.id === 'education') {
+              const ring = document.getElementById('cgpa-ring');
+              if (ring) {
+                const circumference = 339.29;
+                ring.style.strokeDashoffset = (circumference * (1 - 8.46 / 10)).toFixed(2);
+              }
+            }
+          }
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      /* 6. TOAST & COPY TO CLIPBOARD */
+      const toastEl = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      let toastTimer;
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      function copyToClipboard(text, message) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(message);
+        } catch (err) {
+          showToast('Copy failed — please copy manually.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById('hero-copy-email').addEventListener('click', () => {
+        copyToClipboard('sannidhi2001smg@gmail.com', 'Email copied: sannidhi2001smg@gmail.com');
+      });
+      document.getElementById('contact-copy-email').addEventListener('click', () => {
+        copyToClipboard('sannidhi2001smg@gmail.com', 'Email copied: sannidhi2001smg@gmail.com');
+      });
+
+      /* 7. EXPERIENCE FILTERS & INNER TABS */
+      document.querySelectorAll('[data-exp-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-exp-filter]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.expFilter;
+          document.querySelectorAll('.exp-card').forEach((card) => {
+            const tags = (card.dataset.expTags || '').split(' ');
+            card.classList.toggle('hidden-item', filter !== 'all' && !tags.includes(filter));
+          });
+        });
+      });
+
+      document.querySelectorAll('.exp-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const group = tab.dataset.tabGroup;
+          const targetId = tab.dataset.tabTarget;
+          document.querySelectorAll(`.exp-tab[data-tab-group="${group}"]`).forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          document.querySelectorAll(`.exp-panel[data-panel-group="${group}"]`).forEach((p) => {
+            p.classList.toggle('active', p.id === targetId);
+          });
+        });
+      });
+
+      /* 8. SKILLS MATRIX */
+      const skillGroups = [
+        { category: 'Languages', items: ['Java 8+', 'C', 'TypeScript', 'Python', 'SQL'] },
+        { category: 'Java & Backend', items: ['Core Java', 'Java 11/21', 'Virtual Threads', 'OOP', 'Collections', 'Multithreading', 'Stream API', 'Spring Boot', 'Spring MVC', 'Spring Data JPA', 'Hibernate', 'JDBC', 'JVM and GC Tuning'] },
+        { category: 'Frontend', items: ['React.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Ant Design', 'Angular'] },
+        { category: 'APIs & Architecture', items: ['RESTful APIs', 'SOAP', 'Microservices', 'API Gateway', 'Distributed Systems', 'Swagger', 'Node.js', 'TypeORM'] },
+        { category: 'Database & Security', items: ['MySQL', 'SQL Query Optimization', 'JWT', 'OAuth2'] },
+        { category: 'DevOps & Testing', items: ['Apache Kafka', 'Linux', 'CI/CD', 'Jenkins', 'GitLab', 'Git', 'GitHub', 'Postman', 'JUnit', 'Mockito', 'Unit Testing'] }
+      ];
+
+      const skillUsage = {
+        'Java 8+': 'Core language across backend modules at Shahi Exports and Fidelity Investments, plus Stripe Payment Integration Backend.',
+        'Java 11/21': 'Fidelity Investments — contributed to Java runtime modernization from Java 11 to Java 21.',
+        'Virtual Threads': 'Fidelity Investments — leveraged during Java 21 runtime modernization with GC and thread-pool tuning.',
+        'JVM and GC Tuning': 'Fidelity Investments — optimized memory, garbage collection, and thread-pool configurations.',
+        'Spring Boot': 'Fidelity Investments (Struts → Spring Boot REST migration, 40% faster APIs) and Stripe Payment Integration Backend.',
+        'Apache Kafka': 'Shahi Exports — implemented asynchronous inter-service communication (25% reduction in service latency).',
+        'Microservices': 'Shahi Exports — middleware microservices connecting UI with downstream APIs (30% performance boost).',
+        'RESTful APIs': 'Shahi Exports, Fidelity Investments (SOAP → REST migration), and Stripe Payment Integration Backend.',
+        'SOAP': 'Fidelity Investments — converted legacy SOAP APIs into RESTful endpoints (60% less data over-fetching).',
+        'React.js': 'Shahi Exports — built and enhanced dashboards integrated with backend APIs and MySQL.',
+        'TypeScript': 'Shahi Exports — used alongside React.js and Ant Design for enterprise ERP dashboards.',
+        'Ant Design': 'Shahi Exports — UI component library for enterprise ERP dashboards.',
+        'MySQL': 'Shahi Exports — integrated React dashboards and backend APIs with MySQL databases.',
+        'Node.js': 'Email Marketing Platform — backend server integrating MailChimp APIs.',
+        'CI/CD': 'Fidelity Investments — developed pipelines with Git, GitLab, and Jenkins.',
+        'Jenkins': 'Fidelity Investments — streamlined build and deployment workflows.',
+        'GitLab': 'Fidelity Investments — used in CI/CD build and deployment pipelines.',
+        'Git': 'Fidelity Investments — version control and CI/CD pipelines.',
+        'JUnit': 'Fidelity Investments — service-layer unit testing (~70% unit test coverage).',
+        'Mockito': 'Fidelity Investments — service-layer unit testing (~70% unit test coverage).'
+      };
+
+      const categoryPillsWrap = document.getElementById('skill-category-pills');
+      const skillsGrid = document.getElementById('skills-grid');
+      const skillSearch = document.getElementById('skill-search');
+      const banner = document.getElementById('skill-context-banner');
+      const bannerTitle = document.getElementById('skill-context-title');
+      const bannerDesc = document.getElementById('skill-context-desc');
+
+      let activeCategory = 'All';
+      let selectedSkill = null;
+
+      ['All', ...skillGroups.map((g) => g.category)].forEach((cat) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'filter-pill' + (cat === 'All' ? ' active' : '');
+        pill.textContent = cat;
+        pill.addEventListener('click', () => {
+          activeCategory = cat;
+          categoryPillsWrap.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          renderSkills();
+        });
+        categoryPillsWrap.appendChild(pill);
+      });
+
+      function renderSkills() {
+        const q = skillSearch.value.trim().toLowerCase();
+        skillsGrid.innerHTML = '';
+
+        skillGroups.forEach((group) => {
+          if (activeCategory !== 'All' && group.category !== activeCategory) return;
+          const items = group.items.filter((item) => item.toLowerCase().includes(q));
+          if (!items.length) return;
+
+          const card = document.createElement('div');
+          card.className = 'card skill-group-card';
+
+          const heading = document.createElement('div');
+          heading.className = 'skill-group-title';
+          heading.innerHTML = `<span>${group.category}</span><span class="skill-count">${items.length}</span>`;
+
+          const tagWrap = document.createElement('div');
+          tagWrap.className = 'skill-tags';
+
+          items.forEach((skill) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'skill-tag' + (selectedSkill === skill ? ' selected' : '');
+            btn.textContent = skill;
+            btn.addEventListener('click', () => {
+              selectedSkill = skill;
+              bannerTitle.textContent = `${skill} — Where I used it`;
+              bannerDesc.textContent = skillUsage[skill] || `Listed under ${group.category} in Sannidhi G's technical stack for backend and enterprise development.`;
+              banner.classList.add('visible');
+              renderSkills();
+            });
+            tagWrap.appendChild(btn);
+          });
+
+          card.appendChild(heading);
+          card.appendChild(tagWrap);
+          skillsGrid.appendChild(card);
+        });
+      }
+
+      skillSearch.addEventListener('input', renderSkills);
+      document.getElementById('close-skill-banner').addEventListener('click', () => {
+        banner.classList.remove('visible');
+        selectedSkill = null;
+        renderSkills();
+      });
+      renderSkills();
+
+      /* 9. MODALS WITH FOCUS RESTORATION & ESCAPE KEY */
+      let lastFocusedElement = null;
+
+      function openModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        lastFocusedElement = document.activeElement;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        const closeBtn = modal.querySelector('[data-close-modal]');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('.modal-overlay.open').forEach((m) => m.classList.remove('open'));
+        document.body.style.overflow = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(btn.dataset.openModal));
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', closeAllModals);
+      });
+
+      document.querySelectorAll('.modal-overlay').forEach((overlay) => {
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) closeAllModals();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllModals();
+      });
+
+      document.getElementById('print-resume-btn').addEventListener('click', () => {
+        window.print();
+      });
+
+      /* 10. VALIDATED CONTACT FORM (MAILTO) */
+      const contactForm = document.getElementById('contact-form');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value.trim();
+        const email = document.getElementById('c-email').value.trim();
+        const message = document.getElementById('c-message').value.trim();
+
+        const validName = name.length >= 2;
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        const validMsg = message.length >= 10;
+
+        document.getElementById('err-name').classList.toggle('visible', !validName);
+        document.getElementById('err-email').classList.toggle('visible', !validEmail);
+        document.getElementById('err-message').classList.toggle('visible', !validMsg);
+
+        if (!validName || !validEmail || !validMsg) return;
+
+        const subject = `Portfolio Inquiry from ${name}`;
+        const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+        window.location.href = `mailto:sannidhi2001smg@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showToast('Opening your email client with a pre-filled draft...');
+      });
+    })();
+  </script>
 </body>
 </html>
